@@ -75,6 +75,17 @@ else
   echo "WARN: found emoji. New posts should avoid them."
 fi
 
+fm_value() {
+  awk -v k="$1" '
+    /^---[[:space:]]*$/ { fm++; next }
+    fm == 1 && $0 ~ "^" k ":" {
+      sub("^" k ":[[:space:]]*", "")
+      print
+      exit
+    }
+  ' "$file"
+}
+
 if head -1 "$file" | grep -q '^---[[:space:]]*$'; then
   for key in title layout date; do
     if ! awk -v k="$key" '
@@ -86,6 +97,41 @@ if head -1 "$file" | grep -q '^---[[:space:]]*$'; then
       status=1
     fi
   done
+
+  linkedinimage=$(fm_value linkedinimage)
+  if [ -n "$linkedinimage" ]; then
+    script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+    root=$(git -C "$script_dir" rev-parse --show-toplevel 2>/dev/null || true)
+    [ -n "$root" ] || root=$(CDPATH= cd -- "$script_dir/../../../.." && pwd)
+    image_path=${linkedinimage#/}
+    image_path="$root/$image_path"
+
+    if [ ! -f "$image_path" ]; then
+      echo "FAIL: linkedinimage does not exist: $linkedinimage"
+      status=1
+    elif command -v identify >/dev/null 2>&1; then
+      dims=$(identify -format '%wx%h' "$image_path" 2>/dev/null || true)
+      bytes=$(wc -c < "$image_path" | tr -d ' ')
+      case "$dims" in
+        1200x627|1200x1200|1080x1350) ;;
+        *) echo "FAIL: linkedinimage is ${dims:-unreadable}, expected 1200x627, 1200x1200, or 1080x1350."
+           status=1 ;;
+      esac
+      if [ "$bytes" -gt 5242880 ]; then
+        echo "FAIL: linkedinimage is $bytes bytes, over LinkedIn's 5 MB limit."
+        status=1
+      fi
+    else
+      echo "WARN: 'identify' not found; could not check linkedinimage dimensions."
+    fi
+
+    if [ -z "$(fm_value photographer)" ]; then
+      echo "WARN: linkedinimage is set but photographer is missing."
+    fi
+    if [ -z "$(fm_value photographerurl)" ]; then
+      echo "WARN: linkedinimage is set but photographerurl is missing."
+    fi
+  fi
 else
   echo "WARN: no front matter found (fine for a draft; required in _posts)."
 fi

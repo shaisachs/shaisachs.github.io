@@ -153,8 +153,14 @@ linkedinpost: https://www.linkedin.com/posts/...
 - `date:` - `YYYY-MM-DD HH:MM` in 24-hour time, roughly the publish time.
 - `linkedinpost:` - the full LinkedIn post URL once published. Omit it on an
   unpublished draft, or keep the existing value when editing a published post.
+- `linkedinimage:` - optional path to the resized image to attach in the
+  LinkedIn composer, e.g. `/img/linkedin/2026-07-14-slug.jpg`. See
+  `references/images.md` for dimensions and licensing.
 - Optional banner fields, when a header image is used:
   `bannerimg:`, `photographer:`, `photographerurl:`.
+- The `photographer:` and `photographerurl:` fields credit the image whether it
+  is used as a blog banner, a LinkedIn image, or both. Use the photo's own page
+  as the URL when one exists.
 
 Filenames are `YYYY-MM-DD-slug.md`, with a short kebab-case slug.
 
