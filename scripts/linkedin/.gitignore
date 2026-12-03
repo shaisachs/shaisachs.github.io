@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+.linkedin-post-state.json
+*.pem
+__pycache__/
+*.pyc
