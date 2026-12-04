@@ -100,12 +100,10 @@ Do not end on a generic "thoughts?" or a salesy call to action.
 
 - **Length:** aim for 1,800-3,000 characters of body text. The current
   LinkedIn-tagged posts mostly fall between 1,800 and 3,000; a few shorter
-  link/announcement posts run 1,300-1,800. Never exceed 3,000 characters; that
-  is the practical LinkedIn limit here and the guide's hard cap. A few older
-  posts run over (the Mermaid post is the longest at roughly 4,900), but treat
-  those as outliers rather than the target.
+  link/announcement posts run 1,300-1,800. Never exceed 3,000 characters.
 - **Paragraphs:** short. One to three sentences. Leave a blank line between
-  paragraphs for readability.
+  paragraphs for readability. Avoid faux-dramatic one-sentence proclamations
+  ("And that's the trap.") like the plague.
 - **Punctuation:** use a spaced hyphen ` - ` for an aside, as the existing
   posts do. Do not use em dashes (`—`) or en dashes (`–`). Use semicolons and
   parentheses sparingly.
@@ -132,8 +130,7 @@ Do not end on a generic "thoughts?" or a salesy call to action.
   printing press: tool calls", "Agentic code review framework").
 - Prefer the counterintuitive or arresting angle over the descriptive one.
 - Title case is common but not rigid; sentence case is fine.
-- In front matter, quote the title when it contains a colon or other YAML
-  punctuation.
+- In front matter, always quote the title.
 
 ## Front matter
 
